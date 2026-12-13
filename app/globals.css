@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/*
+  Design tokens carried over from the original site.
+  Raw values live on :root so they can flip for dark mode;
+  @theme inline exposes them as Tailwind colours (bg-paper, text-ink, border-line …).
+*/
+:root {
+  --paper: #f4f6f9;
+  --card: #ffffff;
+  --ink: #0f2340;
+  --ink-2: #3c4a5e;
+  --muted: #6b7787;
+  --line: #dde3ea;
+  --brand: #1f4fe0;
+  --brand-deep: #153bb0;
+  --brand-soft: #eaf0ff;
+  --leaf: #1e9c5c;
+  --leaf-soft: #e8f6ee;
+  --hot: #d93636;
+  --hot-soft: #fdecec;
+  --grey-soft: #eef1f5;
+  --navy: #0f2340;
+  --elev: 0 1px 2px rgba(15, 35, 64, 0.06), 0 8px 24px rgba(15, 35, 64, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0b1220;
+    --card: #121b2c;
+    --ink: #eef3f9;
+    --ink-2: #c7d1de;
+    --muted: #8f9bad;
+    --line: #233049;
+    --brand: #5b84ff;
+    --brand-deep: #3f6bf0;
+    --brand-soft: #1a2950;
+    --leaf: #2dba74;
+    --leaf-soft: #12301f;
+    --hot: #ff6b6b;
+    --hot-soft: #3a1717;
+    --grey-soft: #1c2638;
+    --navy: #121b2c;
+    --elev: none;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-soft: var(--brand-soft);
+  --color-leaf: var(--leaf);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-hot: var(--hot);
+  --color-hot-soft: var(--hot-soft);
+  --color-grey-soft: var(--grey-soft);
+  --color-navy: var(--navy);
+
+  --shadow-card: var(--elev);
+
+  --font-sans: var(--font-plex), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-sora), var(--font-plex), system-ui, sans-serif;
+}
+
+@theme {
+  /* Same breakpoints as the original CSS: ≤600 mobile, ≤960 tablet, ≤1060 compact nav */
+  --breakpoint-sm: 37.5625rem; /* 601px */
+  --breakpoint-md: 60.0625rem; /* 961px */
+  --breakpoint-lg: 66.3125rem; /* 1061px */
+
+  /* Fixed colours that do not change with the theme */
+  --color-media: #0b1a2e;
+  --color-mist: #c7d1de;
+  --color-sky: #8fb0ff;
+  --color-field: #16294a;
+  --color-field-edge: #2a4068;
+  --color-focus: #5b84ff;
+
+  --shadow-pop: 0 12px 32px rgba(15, 35, 64, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-sans text-base leading-[1.6] text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-[-0.015em];
+  }
+
+  /* Keep anchored sections clear of the 68px sticky header */
+  [id] {
+    scroll-margin-top: 76px;
+  }
+}
+
+/* Scroll-reveal, applied by <RevealOnScroll /> only when JS runs */
+.rv {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
