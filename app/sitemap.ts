@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { OASIS_PRODUCTS, oasisHref } from "@/lib/oasis";
 import { PRODUCTS, absoluteUrl, type ProductKey } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -12,6 +13,7 @@ const PRIORITY: Record<ProductKey, number> = {
   contactless: 0.8,
   pel: 0.8,
   facility: 0.7,
+  oasis: 0.8,
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -21,6 +23,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl(PRODUCTS[key].href),
       lastModified: LAST_MODIFIED,
       priority: PRIORITY[key],
+    })),
+    ...OASIS_PRODUCTS.map((p) => ({
+      url: absoluteUrl(oasisHref(p)),
+      lastModified: LAST_MODIFIED,
+      priority: 0.7,
     })),
   ];
 }

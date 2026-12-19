@@ -25,6 +25,7 @@ import {
   zoomImg,
 } from "@/components/ui";
 import { img } from "@/lib/media";
+import { OASIS_PRODUCTS } from "@/lib/oasis";
 import { pageMetadata } from "@/lib/seo";
 import { PRODUCTS, SITE, absoluteUrl } from "@/lib/site";
 
@@ -164,6 +165,25 @@ export default function HomePage() {
           >
             An IR-sensor module that makes coolers, fountains and bottle fillers
             touch-free, with false-trigger protection and minimal water wastage.
+          </ProductCard>
+        </div>
+
+        <Category>Drinking water from OASIS</Category>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <ProductCard
+            href={PRODUCTS.oasis.href}
+            image={OASIS_PRODUCTS[4].image}
+            alt={OASIS_PRODUCTS[4].imageAlt}
+            imgClassName="object-contain! bg-white p-4"
+            tag={<Tag tone="leaf">Authorised distributor</Tag>}
+            title="OASIS Drinking Fountains & Bottle Fillers"
+            minis={[`${OASIS_PRODUCTS.length} models`, "Chilled & ambient", "Tech sheets"]}
+            more="See the OASIS range"
+            wide
+          >
+            Radii™ and VersaFiller® drinking fountains and fountain + bottle
+            filler combos, supplied, installed and serviced in India by Vions
+            Tech.
           </ProductCard>
         </div>
 

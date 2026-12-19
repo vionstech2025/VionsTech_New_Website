@@ -160,6 +160,14 @@ export function SiteHeader() {
               </ul>
             </li>
             <li>
+              <Link
+                href={PRODUCTS.oasis.href}
+                className={cx(linkClass, pathname.startsWith(PRODUCTS.oasis.href) && activeLinkClass)}
+              >
+                OASIS fountains
+              </Link>
+            </li>
+            <li>
               <Link href={PRODUCTS.facility.href} className={cx(linkClass, isActive(PRODUCTS.facility.href) && activeLinkClass)}>
                 Facility monitoring
               </Link>
@@ -218,7 +226,7 @@ export function SiteHeader() {
                   <MobileLink
                     key={k}
                     href={PRODUCTS[k].href}
-                    active={isActive(PRODUCTS[k].href)}
+                    active={k === "oasis" ? pathname.startsWith(PRODUCTS[k].href) : isActive(PRODUCTS[k].href)}
                     onNavigate={() => setOpenFor(null)}
                   >
                     {PRODUCTS[k].name}
