@@ -115,7 +115,7 @@ export default function HomePage() {
             Running at Bengaluru airport, Terminal 1
           </div>
           <div>Technology partner to Oasis WFS</div>
-          <div>Authorised PEL partner in India</div>
+          <div>Authorised PEL &amp; OASIS partner in India</div>
           <div>Designed &amp; manufactured in Bengaluru</div>
         </Container>
       </div>
@@ -224,7 +224,7 @@ export default function HomePage() {
       <Section id="pel" alt>
         <Split>
           <div>
-            <Tag tone="leaf">✓ Authorised PEL partner in India</Tag>
+            <Tag tone="leaf">✓ Authorised PEL &amp; OASIS partner in India</Tag>
             <h2 className={cx(h2Class, "mt-3.5 mb-2.5")}>
               Waste reduction equipment from PEL
             </h2>
