@@ -7,13 +7,14 @@ import { PRODUCTS } from "@/lib/site";
 import { PauseIcon, PlayIcon } from "./icons";
 import { cx } from "./ui";
 
-/* One reel of all five products; each segment is [start s, end s] in the video. */
+/* One reel of all six product lines; each segment is [start s, end s] in the video. */
 const SEGMENTS = [
   { start: 0, end: 7.28, tab: "Smart Touch", title: "Smart Touch Water Dispensing", note: "Cold · Normal · Hot on one touch screen", href: PRODUCTS.smartTouch.href },
   { start: 7.28, end: 13.48, tab: "Smart Water Monitoring", title: "Smart Water Monitoring & Display", note: "Live TDS, litres and bottles saved", href: PRODUCTS.swms.href },
   { start: 13.48, end: 18.68, tab: "Contactless", title: "Contactless Water Dispensing", note: "Bottle fillers and drinking fountains, touch-free", href: PRODUCTS.contactless.href },
   { start: 18.68, end: 21.68, tab: "Facility", title: "Smart Facility Monitoring", note: "Air quality, bins and occupancy", href: PRODUCTS.facility.href },
   { start: 21.68, end: 24.93, tab: "PEL equipment", title: "PEL Waste Reduction", note: "BriteBin at Lalbagh, Bengaluru", href: PRODUCTS.pel.href },
+  { start: 24.93, end: 27.47, tab: "OASIS", title: "OASIS Drinking Fountains", note: "Fountains and bottle filler combos", href: PRODUCTS.oasis.href },
 ];
 
 const segmentAt = (t: number) => {
@@ -87,7 +88,7 @@ export function ProductReel() {
           loop
           playsInline
           preload="auto"
-          aria-label="Short reel of all five Vions products"
+          aria-label="Short reel of all six Vions product lines"
           className="size-full object-cover"
         />
         <button
@@ -120,8 +121,6 @@ export function ProductReel() {
             onClick={() => jumpTo(i)}
             className={cx(
               "relative cursor-pointer overflow-hidden rounded-[10px] border bg-card px-[11px] pt-[9px] pb-[11px] text-left text-[13px] leading-[1.25] font-semibold hover:border-brand hover:text-brand sm:col-span-2",
-              i === 3 && "sm:col-start-2",
-              i === 4 && "max-sm:col-span-2",
               i === current ? "border-brand text-brand" : "border-line text-ink-2",
             )}
           >
