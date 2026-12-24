@@ -56,7 +56,7 @@ export default async function OasisProductPage({ params }: PageProps<"/products/
         <Container>
           <nav aria-label="Breadcrumb" className="mb-6 text-[13.5px] text-muted [&_a:hover]:text-brand">
             <Link href="/">Home</Link> / <Link href={OASIS_HREF}>OASIS</Link> /{" "}
-            <Link href={`${OASIS_HREF}#${p.category}`}>{OASIS_CATEGORIES[p.category].title}</Link> / {name}
+            <Link href={`${OASIS_HREF}#models`}>{OASIS_CATEGORIES[p.category].title}</Link> / {name}
           </nav>
           <div className="grid items-start gap-[52px] md:grid-cols-[.9fr_1.1fr]">
             <WhiteMedia src={p.image} alt={p.imageAlt} />

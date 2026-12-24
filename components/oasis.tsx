@@ -1,13 +1,21 @@
 /* Building blocks for the OASIS drinking water pages */
 import Image from "next/image";
 import Link from "next/link";
-import { oasisHref, oasisName, type OasisProduct } from "@/lib/oasis";
+import { OASIS_CATEGORIES, oasisHref, oasisName, type OasisProduct } from "@/lib/oasis";
 import { icons, type IconName } from "./icons";
 import { cx, Tag, zoomImg } from "./ui";
 
+/** Chilled, ambient, or a choice of both, from the spec table's cooling row */
+function waterType(p: OasisProduct) {
+  const vals = p.specs.find(([k]) => k === "Cooling performance")?.[1] ?? [];
+  const chilled = vals.some((v) => v.startsWith("60"));
+  const ambient = vals.some((v) => v === "Non-refrigerated");
+  return chilled && ambient ? "Chilled or ambient" : chilled ? "Chilled" : "Ambient";
+}
+
 /** Grid card on the range page and in "Other models": photo, name, type, key facts, link */
 export function OasisCard({ product }: { product: OasisProduct }) {
-  const refrigerated = product.keyFacts.cooling.startsWith("60");
+  const refrigerated = waterType(product) !== "Ambient";
   return (
     <Link
       href={oasisHref(product)}
@@ -24,7 +32,10 @@ export function OasisCard({ product }: { product: OasisProduct }) {
         />
       </div>
       <div className="flex flex-1 flex-col border-t border-line px-[22px] pt-5 pb-6">
-        <div className="flex flex-wrap gap-2">
+        <span className="text-[12px] font-semibold uppercase tracking-[.08em] text-muted">
+          {OASIS_CATEGORIES[product.category].short}
+        </span>
+        <div className="mt-2 flex flex-wrap gap-2">
           <Tag tone="grey">{product.series}</Tag>
           {refrigerated && <Tag>Chilled water</Tag>}
         </div>
@@ -34,8 +45,8 @@ export function OasisCard({ product }: { product: OasisProduct }) {
         <dl className="mb-5 grid grid-cols-2 gap-2 text-[13px]">
           {(
             [
-              ["Size (H×W×D)", product.keyFacts.dimensions],
-              ["Cooling", product.keyFacts.cooling],
+              ["Size (H×W×D, mm)", product.keyFacts.dimensions.replace(" mm", "")],
+              ["Water", waterType(product)],
             ] as const
           ).map(([k, v]) => (
             <div key={k} className="rounded-lg border border-line bg-paper px-2.5 py-1.5">

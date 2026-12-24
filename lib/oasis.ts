@@ -16,13 +16,15 @@ export const OASIS_HREF = "/products/oasis-drinking-water-solutions";
 
 export type OasisCategory = "fountain" | "combo";
 
-export const OASIS_CATEGORIES: Record<OasisCategory, { title: string; intro: string }> = {
+export const OASIS_CATEGORIES: Record<OasisCategory, { title: string; short: string; intro: string }> = {
   fountain: {
     title: "Drinking fountains",
+    short: "Drinking fountain",
     intro: "Wall-mounted fountains that deliver chilled drinking water at two heights, for adults and children or wheelchair users.",
   },
   combo: {
     title: "Drinking fountain + bottle filler combos",
+    short: "Fountain + bottle filler",
     intro: "Hydration stations that pair a drinking fountain with a bottle filler, so people can drink on the spot or refill a reusable bottle.",
   },
 };

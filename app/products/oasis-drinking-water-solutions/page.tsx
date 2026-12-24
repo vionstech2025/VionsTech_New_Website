@@ -1,4 +1,5 @@
 import { OasisCard } from "@/components/oasis";
+import { OasisFilterGrid } from "@/components/oasis-grid";
 import { Applications, ContactSection, Faq, JsonLd, ProductHero, RelatedProducts } from "@/components/sections";
 import { Button, Ctas, Em, Section, SectionHead, Tag, WhiteMedia } from "@/components/ui";
 import {
@@ -53,30 +54,10 @@ export default function OasisRangePage() {
         <SectionHead title="Explore the OASIS models">
           Pick a model to see its full specifications and download the technical sheet.
         </SectionHead>
-        <nav aria-label="Categories" className="mb-2 flex flex-wrap gap-2">
-          {ORDER.map((c) => (
-            <a
-              key={c}
-              href={`#${c}`}
-              className="rounded-full border border-line bg-card px-4 py-2 text-sm font-semibold text-ink-2 transition hover:border-brand hover:text-brand"
-            >
-              {OASIS_CATEGORIES[c].title} ({OASIS_PRODUCTS.filter((p) => p.category === c).length})
-            </a>
-          ))}
-        </nav>
-        {ORDER.map((c) => (
-          <div key={c} id={c} className="scroll-mt-24">
-            <div className="mt-[34px] mb-1.5 flex items-center gap-3 font-display text-[15px] font-semibold text-ink-2 after:h-px after:flex-1 after:bg-line after:content-['']">
-              {OASIS_CATEGORIES[c].title}
-            </div>
-            <p className="mb-4 max-w-[740px] text-[15px] text-muted">{OASIS_CATEGORIES[c].intro}</p>
-            <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3">
-              {OASIS_PRODUCTS.filter((p) => p.category === c).map((p) => (
-                <OasisCard key={p.slug} product={p} />
-              ))}
-            </div>
-          </div>
-        ))}
+        <OasisFilterGrid
+          filters={ORDER.map((c) => ({ key: c, label: OASIS_CATEGORIES[c].title }))}
+          cards={OASIS_PRODUCTS.map((p) => ({ key: p.slug, category: p.category, node: <OasisCard product={p} /> }))}
+        />
       </Section>
 
       <Section>
