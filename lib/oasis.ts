@@ -368,5 +368,128 @@ export const getOasisProduct = (slug: string) => OASIS_PRODUCTS.find((p) => p.sl
 export const OASIS_ENQUIRY_OPTIONS = [
   "Not sure yet – advise me",
   ...OASIS_PRODUCTS.map((p) => `OASIS ${oasisName(p)}`),
+  "Smart Water Monitoring & Display add-on",
   "Something else",
 ];
+
+/** Card content for the range page (from the approved page design) */
+export type OasisCardInfo = {
+  tagline: string;
+  blurb: string;
+  water: { label: string; tone: "brand" | "leaf" };
+  bullets: string[];
+  specs: [string, string][];
+};
+
+const CERTS = "ANSI/NSF 61, CABO/ANSI A117.1, ADA, CE (LVD, EMC, RoHS)";
+const FILTER = "Green Filter (optional), built-in 100 micron strainer";
+const ORIGIN = "Mexico · 1 year";
+
+export const OASIS_CARDS: Record<string, OasisCardInfo> = {
+  "radii-m8cry-split-level-drinking-fountain": {
+    tagline: "Split-level drinking fountain",
+    blurb: "Chilled water at two heights, touch-button activation.",
+    water: { label: "Chilled water", tone: "brand" },
+    bullets: ["Two bowls at adult and accessible heights", "60 LPH at 10°C", "Antimicrobial copper touch points", "Optional Ultra Blu V disinfection"],
+    specs: [
+      ["Model code", "M8CRY"],
+      ["Size (H × W × D)", "1035 × 1003 × 483 mm, 287 mm recessed"],
+      ["Activation", "Touch-button"],
+      ["Cooling", "60 LPH at 10°C (21°C ambient)"],
+      ["Power", "220–240 V, 50/60 Hz · 2.2 A · 340 W"],
+      ["Filtration", FILTER],
+      ["Exterior", "Antimicrobial ABS, copper touch points, brushed stainless steel"],
+      ["Net weight", "61 kg"],
+      ["Certifications", CERTS],
+      ["Origin · warranty", ORIGIN],
+    ],
+  },
+  "radii-m8crsbfy-split-level-combo": {
+    tagline: "Split-level fountain + bottle filler",
+    blurb: "Two fountains and a bottle filler on one panel, refrigerated.",
+    water: { label: "Chilled water", tone: "brand" },
+    bullets: ["Bottle filler with a 330 mm alcove", "Split-level fountains for adults and accessible use", "60 LPH at 10°C", "Freshield antimicrobial components"],
+    specs: [
+      ["Model code", "M8CRSBFY 507444E"],
+      ["Size (H × W × D)", "1035 × 1003 × 483 mm, 287 mm recessed"],
+      ["Activation", "Bottle filler: touch-button · Fountains: push-button"],
+      ["Cooling", "60 LPH at 10°C (21°C ambient)"],
+      ["Power", "220–240 V, 50/60 Hz · 2.2 A · 340 W"],
+      ["Filtration", FILTER],
+      ["Alcove height", "330 mm"],
+      ["Net weight", "82 kg"],
+      ["Certifications", CERTS + ", WRAS"],
+      ["Origin · warranty", ORIGIN],
+    ],
+  },
+  "radii-m8wrsbfy-mwrsbf-combo": {
+    tagline: "Fountain + touch-free bottle filler",
+    blurb: "Infrared bottle filler over a fountain, on a slim 502 mm panel.",
+    water: { label: "Chilled or non-chilled", tone: "brand" },
+    bullets: ["Contactless IR bottle filler with auto shut-off", "Fits a 502 mm wall space", "M8WRSBFY chilled · MWRSBF non-chilled", "Freshield antimicrobial components"],
+    specs: [
+      ["Model code", "M8WRSBFY 507449E (chilled) · MWRSBF 507446 (non-chilled)"],
+      ["Size (H × W × D)", "1143 × 502 × 483 mm, 287 mm recessed"],
+      ["Activation", "Bottle filler: infrared sensor, about 5 cm · Fountain: push-button"],
+      ["Auto-off", "Bottle filler: yes · Fountain: no"],
+      ["Cooling", "60 LPH at 10°C (M8WRSBFY) · non-refrigerated (MWRSBF)"],
+      ["Power", "220–240 V, 50/60 Hz · 2.2 A · 340 W (M8WRSBFY)"],
+      ["Alcove height", "330 mm"],
+      ["Net weight", "73 kg (M8WRSBFY)"],
+      ["Certifications", CERTS + ", WRAS"],
+      ["Origin · warranty", ORIGIN],
+    ],
+  },
+  "radii-mmrslsbf-split-level-combo": {
+    tagline: "Split-level fountain + bottle filler",
+    blurb: "Two fountains and a bottle filler where no power point is available.",
+    water: { label: "No power needed", tone: "leaf" },
+    bullets: ["Non-refrigerated: no electrical connection", "Shallow 89 mm recess, 32 kg", "Bottle filler with a 330 mm alcove", "Split-level fountains for adults and accessible use"],
+    specs: [
+      ["Model code", "MMRSLSBF 507440"],
+      ["Size (H × W × D)", "591 × 1003 × 470 mm, 89 mm recessed"],
+      ["Activation", "Bottle filler: touch-button · Fountains: push-button"],
+      ["Cooling", "Non-refrigerated"],
+      ["Power", "None required"],
+      ["Filtration", FILTER],
+      ["Alcove height", "330 mm"],
+      ["Net weight", "32 kg"],
+      ["Certifications", CERTS + ", WRAS"],
+      ["Origin · warranty", ORIGIN],
+    ],
+  },
+  "versafiller-p8sbfsly-psbfsl-split-level-combo": {
+    tagline: "Bi-level cooler + bottle filler",
+    blurb: "Split-level VersaCooler fountain with a VersaFiller bottle filler.",
+    water: { label: "Chilled or non-chilled", tone: "brand" },
+    bullets: ["Fountain works from any of four push-pads", "Two bowl heights for adults and accessible use", "P8SBFSLY chilled · PSBFSL non-chilled", "Freshield antimicrobial components"],
+    specs: [
+      ["Model code", "P8SBFSLY 504218E + 507012 (chilled) · PSBFSL 507322 (non-chilled)"],
+      ["Size (H × W × D)", "960 × 895 × 473 mm"],
+      ["Activation", "Bottle filler: touch-button · Fountain: four push-pads"],
+      ["Cooling", "60 LPH at 10°C (P8SBFSLY) · non-refrigerated (PSBFSL)"],
+      ["Power", "220–240 V, 50/60 Hz · 2.2 A · 450 W (P8SBFSLY)"],
+      ["Alcove height", "330 mm"],
+      ["Net weight", "43 kg (P8SBFSLY) · 27 kg (PSBFSL)"],
+      ["Certifications", CERTS + ", WRAS"],
+      ["Origin · warranty", ORIGIN],
+    ],
+  },
+  "versafiller-p8sbfy-psbf-combo": {
+    tagline: "Cooler + bottle filler, 413 mm wide",
+    blurb: "The compact hydration station: VersaCooler with a VersaFiller above it.",
+    water: { label: "Chilled or non-chilled", tone: "brand" },
+    bullets: ["Only 413 mm wide", "Fountain works from any of four push-pads", "P8SBFY chilled · PSBF non-chilled", "Freshield antimicrobial components"],
+    specs: [
+      ["Model code", "P8SBFY 501965E + 507012 (chilled) · PSBF 507305 (non-chilled)"],
+      ["Size (H × W × D)", "960 × 413 × 473 mm"],
+      ["Activation", "Bottle filler: touch-button · Fountain: four push-pads"],
+      ["Cooling", "60 LPH at 10°C (P8SBFY) · non-refrigerated (PSBF)"],
+      ["Power", "220–240 V, 50/60 Hz · 2.2 A · 450 W (P8SBFY)"],
+      ["Alcove height", "330 mm"],
+      ["Net weight", "31 kg (P8SBFY) · 16 kg (PSBF)"],
+      ["Certifications", CERTS + ", WRAS"],
+      ["Origin · warranty", ORIGIN],
+    ],
+  },
+};

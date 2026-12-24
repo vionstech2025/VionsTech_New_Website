@@ -56,7 +56,7 @@ export default async function OasisProductPage({ params }: PageProps<"/products/
         <Container>
           <nav aria-label="Breadcrumb" className="mb-6 text-[13.5px] text-muted [&_a:hover]:text-brand">
             <Link href="/">Home</Link> / <Link href={OASIS_HREF}>OASIS</Link> /{" "}
-            <Link href={`${OASIS_HREF}#models`}>{OASIS_CATEGORIES[p.category].title}</Link> / {name}
+            <Link href={`${OASIS_HREF}#range`}>{OASIS_CATEGORIES[p.category].title}</Link> / {name}
           </nav>
           <div className="grid items-start gap-[52px] md:grid-cols-[.9fr_1.1fr]">
             <WhiteMedia src={p.image} alt={p.imageAlt} />
@@ -111,7 +111,7 @@ export default async function OasisProductPage({ params }: PageProps<"/products/
       <Section alt>
         <div className="mb-[18px] flex flex-wrap items-end justify-between gap-3">
           <h2 className="text-2xl font-semibold leading-[1.2]">Other OASIS models</h2>
-          <Link href={`${OASIS_HREF}#models`} className="font-semibold text-brand hover:underline">
+          <Link href={`${OASIS_HREF}#range`} className="font-semibold text-brand hover:underline">
             See all models →
           </Link>
         </div>

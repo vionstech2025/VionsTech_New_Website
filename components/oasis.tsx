@@ -1,7 +1,8 @@
 /* Building blocks for the OASIS drinking water pages */
 import Image from "next/image";
 import Link from "next/link";
-import { OASIS_CATEGORIES, oasisHref, oasisName, type OasisProduct } from "@/lib/oasis";
+import { OASIS_CATEGORIES, oasisHref, oasisName, type OasisCardInfo, type OasisProduct } from "@/lib/oasis";
+import { PickLink } from "./pick-link";
 import { icons, type IconName } from "./icons";
 import { cx, Tag, zoomImg } from "./ui";
 
@@ -157,5 +158,66 @@ export function OasisDownload({ product }: { product: OasisProduct }) {
       </span>
       <span className="font-semibold whitespace-nowrap text-brand">Download ↓</span>
     </a>
+  );
+}
+
+/** Model card on the range page: photo, tags, bullets, fold-out specs, enquiry and tech sheet */
+export function OasisModelCard({ product, info }: { product: OasisProduct; info: OasisCardInfo }) {
+  const name = oasisName(product);
+  return (
+    <div
+      id={product.models[0].code.toLowerCase()}
+      className="flex scroll-mt-24 flex-col overflow-hidden rounded-[18px] border border-line bg-card shadow-card"
+    >
+      <Link href={oasisHref(product)} className="group relative block h-[260px] overflow-hidden bg-white">
+        <Image
+          src={product.image}
+          alt={product.imageAlt}
+          fill
+          placeholder="blur"
+          sizes="(min-width: 961px) 380px, (min-width: 601px) 50vw, 100vw"
+          className={cx("object-contain p-4", zoomImg)}
+        />
+      </Link>
+      <div className="flex flex-1 flex-col px-[18px] pt-[18px] pb-5">
+        <div className="mb-2.5 flex flex-wrap gap-1.5">
+          <Tag tone="grey">{product.series}</Tag>
+          <Tag tone={info.water.tone}>{info.water.label}</Tag>
+        </div>
+        <h3 className="text-[17px] font-semibold">
+          <Link href={oasisHref(product)} className="hover:text-brand">
+            {name}
+          </Link>
+        </h3>
+        <div className="mb-2.5 text-[13px] text-muted">{info.tagline}</div>
+        <p className="mb-3 text-[14.5px] text-ink-2">{info.blurb}</p>
+        <ul className="mb-3.5 list-disc pl-[18px] text-sm text-ink-2 [&_li]:my-[3px]">
+          {info.bullets.map((b) => (
+            <li key={b}>{b}</li>
+          ))}
+        </ul>
+        <details className="group mb-4 border-t border-line">
+          <summary className="cursor-pointer list-none pt-2.5 pb-1.5 text-sm font-semibold text-brand after:content-['_+'] group-open:after:content-['_–'] [&::-webkit-details-marker]:hidden">
+            Full specifications
+          </summary>
+          <table className="w-full overflow-hidden rounded-[10px] border border-line text-[13px]">
+            <tbody>
+              {info.specs.map(([k, v]) => (
+                <tr key={k} className="border-b border-line last:border-b-0">
+                  <td className="w-[38%] px-2.5 py-[7px] align-top font-medium text-muted">{k}</td>
+                  <td className="px-2.5 py-[7px] align-top">{v}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+        <div className="mt-auto flex flex-wrap items-center gap-4">
+          <PickLink product={`OASIS ${name}`}>Request details</PickLink>
+          <a href={product.techSheet} download className="text-sm font-semibold text-brand hover:underline">
+            Tech sheet (PDF) ↓
+          </a>
+        </div>
+      </div>
+    </div>
   );
 }
