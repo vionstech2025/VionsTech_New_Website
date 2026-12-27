@@ -168,8 +168,8 @@ export default function HomePage() {
           </ProductCard>
         </div>
 
-        <Category>Drinking water from OASIS</Category>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <Category>Drinking water, facilities &amp; waste</Category>
+        <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3">
           <ProductCard
             href={PRODUCTS.oasis.href}
             image={OASIS_PRODUCTS[4].image}
@@ -179,16 +179,11 @@ export default function HomePage() {
             title="OASIS Drinking Fountains & Bottle Fillers"
             minis={[`${OASIS_PRODUCTS.length} models`, "Chilled & ambient", "Tech sheets"]}
             more="See the OASIS range"
-            wide
           >
             Radii™ and VersaFiller® drinking fountains and fountain + bottle
             filler combos, supplied, installed and serviced in India by Vions
             Tech.
           </ProductCard>
-        </div>
-
-        <Category>Facilities &amp; waste</Category>
-        <div className="grid gap-5 sm:grid-cols-2">
           <ProductCard
             href={PRODUCTS.facility.href}
             image={img.facilityOffice}
@@ -197,7 +192,6 @@ export default function HomePage() {
             tag={<Tag tone="grey">Facilities</Tag>}
             title="Smart Facility Monitoring System"
             minis={["Air quality", "Bin fill level", "Occupancy"]}
-            wide
           >
             Washroom air quality, dustbin fill levels and occupancy on one
             display and one dashboard, so housekeeping goes where it is needed.
@@ -211,7 +205,6 @@ export default function HomePage() {
             title="PEL Waste Reduction Equipment"
             minis={["8 models", "Solar smart bins", "Install & AMC"]}
             more="See the PEL range"
-            wide
           >
             BriteBin solar compacting smart bins, balers, bin compactors and
             glass crushers, supplied, installed and serviced in India by Vions
