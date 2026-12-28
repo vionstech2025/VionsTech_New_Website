@@ -25,7 +25,7 @@ import {
   zoomImg,
 } from "@/components/ui";
 import { img } from "@/lib/media";
-import { OASIS_PRODUCTS } from "@/lib/oasis";
+import { OASIS_HREF, OASIS_PRODUCTS, oasisHref, oasisName } from "@/lib/oasis";
 import { pageMetadata } from "@/lib/seo";
 import { PRODUCTS, SITE, absoluteUrl } from "@/lib/site";
 
@@ -211,6 +211,53 @@ export default function HomePage() {
             Tech.
           </ProductCard>
         </div>
+      </Section>
+
+      {/* OASIS */}
+      <Section id="oasis" alt>
+        <Split>
+          <div>
+            <Tag tone="leaf">✓ Authorised OASIS distributor in India</Tag>
+            <h2 className={cx(h2Class, "mt-3.5 mb-2.5")}>
+              Drinking fountains and bottle fillers from OASIS
+            </h2>
+            <p className={cx(subClass, "mb-[18px]")}>
+              One wall-mounted point where people drink on the spot or refill a
+              reusable bottle. OASIS International builds the Radii™ and
+              VersaFiller® ranges; Vions Tech supplies, installs and services
+              them across India.
+            </p>
+            <Checks
+              items={[
+                "Six models, chilled and non-chilled",
+                "ADA, ANSI/NSF 61 and CE compliant, antimicrobial surfaces",
+                "Tech sheet and roughing-in drawing for every model",
+                "Add our Smart Water Monitoring display for live TDS and bottles saved",
+              ]}
+            />
+            <Ctas>
+              <Button href={OASIS_HREF} tone="leaf">
+                See the OASIS range
+              </Button>
+              <Button href="#quote" tone="line">
+                Ask about a site
+              </Button>
+            </Ctas>
+          </div>
+          <div className="grid gap-3.5 sm:grid-cols-2">
+            {OASIS_PRODUCTS.map((p, i) => (
+              <PelItem
+                key={p.slug}
+                href={oasisHref(p)}
+                image={p.image}
+                alt={p.imageAlt}
+                title={`OASIS ${oasisName(p)}`}
+              >
+                {OASIS_HOME_NOTES[i]}
+              </PelItem>
+            ))}
+          </div>
+        </Split>
       </Section>
 
       {/* PEL */}
@@ -454,21 +501,38 @@ function ProductCard({
   );
 }
 
+// Short lines under each OASIS model on the home page, in OASIS_PRODUCTS order
+const OASIS_HOME_NOTES = [
+  "Split-level drinking fountain",
+  "Split-level fountain + bottle filler",
+  "Touch-free IR bottle filler",
+  "Split-level, no power needed",
+  "VersaFiller bi-level combo",
+  "VersaFiller, 413 mm wide",
+];
+
 function PelItem({
   image,
   alt,
   title,
+  href,
   children,
 }: {
   image: StaticImageData;
   alt: string;
   title: string;
+  href?: string;
   children: ReactNode;
 }) {
+  const Box = href ? Link : "div";
   return (
-    <div
+    <Box
+      href={href as string}
       data-reveal
-      className="group flex items-center gap-3.5 rounded-2xl border border-line bg-paper p-3.5"
+      className={cx(
+        "group flex items-center gap-3.5 rounded-2xl border border-line bg-paper p-3.5",
+        href && "transition-colors hover:border-brand",
+      )}
     >
       <div className="h-[92px] w-[72px] flex-none overflow-hidden rounded-[10px] bg-white">
         <Image
@@ -483,6 +547,6 @@ function PelItem({
         <b className="block font-display text-[15px] font-semibold">{title}</b>
         <span className="text-[13.5px] text-muted">{children}</span>
       </div>
-    </div>
+    </Box>
   );
 }
