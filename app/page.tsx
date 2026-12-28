@@ -94,7 +94,7 @@ export default function HomePage() {
               {[
                 ["<1 hr", "typical install"],
                 ["12 V", "plug and play"],
-                ["PEL", "authorised in India"],
+                ["OASIS & PEL", "authorised in India"],
               ].map(([value, label]) => (
                 <div key={label}>
                   <b className="block font-display text-[26px]">{value}</b>
