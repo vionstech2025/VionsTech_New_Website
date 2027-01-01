@@ -138,5 +138,9 @@ export const SITE_TYPE_OPTIONS = [
   "Other",
 ];
 
-export const absoluteUrl = (path: string) =>
-  new URL(path, SITE.url).toString();
+/** Full URL. Pages end in "/", as they are served (see trailingSlash in next.config.ts). */
+export const absoluteUrl = (path: string) => {
+  const url = new URL(path, SITE.url);
+  if (!url.pathname.endsWith("/") && !/\.[^/]+$/.test(url.pathname)) url.pathname += "/";
+  return url.toString();
+};

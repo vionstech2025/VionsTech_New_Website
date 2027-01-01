@@ -16,7 +16,8 @@ const mobileLinkClass =
   "flex min-h-11 items-center rounded-full px-4 font-medium transition-colors hover:bg-brand-soft hover:text-brand focus-visible:bg-brand-soft focus-visible:text-brand";
 
 export function SiteHeader() {
-  const pathname = usePathname();
+  // Pages are served with a trailing "/"; product hrefs are written without one.
+  const pathname = usePathname().replace(/(.)\/$/, "$1");
   const [activeHash, setActiveHash] = useState("");
 
   useEffect(() => {
