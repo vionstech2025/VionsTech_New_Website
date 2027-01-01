@@ -25,6 +25,7 @@ import {
   zoomImg,
 } from "@/components/ui";
 import { img } from "@/lib/media";
+import { OASIS_HREF, OASIS_PRODUCTS, oasisHref, oasisName } from "@/lib/oasis";
 import { pageMetadata } from "@/lib/seo";
 import { PRODUCTS, SITE, absoluteUrl } from "@/lib/site";
 
@@ -93,7 +94,7 @@ export default function HomePage() {
               {[
                 ["<1 hr", "typical install"],
                 ["12 V", "plug and play"],
-                ["PEL", "authorised in India"],
+                ["OASIS & PEL", "authorised in India"],
               ].map(([value, label]) => (
                 <div key={label}>
                   <b className="block font-display text-[26px]">{value}</b>
@@ -114,7 +115,7 @@ export default function HomePage() {
             Running at Bengaluru airport, Terminal 1
           </div>
           <div>Technology partner to Oasis WFS</div>
-          <div>Authorised PEL partner in India</div>
+          <div>Authorised PEL &amp; OASIS partner in India</div>
           <div>Designed &amp; manufactured in Bengaluru</div>
         </Container>
       </div>
@@ -167,8 +168,22 @@ export default function HomePage() {
           </ProductCard>
         </div>
 
-        <Category>Facilities &amp; waste</Category>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <Category>Drinking water, facilities &amp; waste</Category>
+        <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3">
+          <ProductCard
+            href={PRODUCTS.oasis.href}
+            image={OASIS_PRODUCTS[4].image}
+            alt={OASIS_PRODUCTS[4].imageAlt}
+            imgClassName="object-contain! bg-white p-4"
+            tag={<Tag tone="leaf">Authorised distributor</Tag>}
+            title="OASIS Drinking Fountains & Bottle Fillers"
+            minis={[`${OASIS_PRODUCTS.length} models`, "Chilled & ambient", "Tech sheets"]}
+            more="See the OASIS range"
+          >
+            Radii™ and VersaFiller® drinking fountains and fountain + bottle
+            filler combos, supplied, installed and serviced in India by Vions
+            Tech.
+          </ProductCard>
           <ProductCard
             href={PRODUCTS.facility.href}
             image={img.facilityOffice}
@@ -177,7 +192,6 @@ export default function HomePage() {
             tag={<Tag tone="grey">Facilities</Tag>}
             title="Smart Facility Monitoring System"
             minis={["Air quality", "Bin fill level", "Occupancy"]}
-            wide
           >
             Washroom air quality, dustbin fill levels and occupancy on one
             display and one dashboard, so housekeeping goes where it is needed.
@@ -191,7 +205,6 @@ export default function HomePage() {
             title="PEL Waste Reduction Equipment"
             minis={["8 models", "Solar smart bins", "Install & AMC"]}
             more="See the PEL range"
-            wide
           >
             BriteBin solar compacting smart bins, balers, bin compactors and
             glass crushers, supplied, installed and serviced in India by Vions
@@ -200,11 +213,58 @@ export default function HomePage() {
         </div>
       </Section>
 
+      {/* OASIS */}
+      <Section id="oasis" alt>
+        <Split>
+          <div>
+            <Tag tone="leaf">✓ Authorised OASIS distributor in India</Tag>
+            <h2 className={cx(h2Class, "mt-3.5 mb-2.5")}>
+              Drinking fountains and bottle fillers from OASIS
+            </h2>
+            <p className={cx(subClass, "mb-[18px]")}>
+              One wall-mounted point where people drink on the spot or refill a
+              reusable bottle. OASIS International builds the Radii™ and
+              VersaFiller® ranges; Vions Tech supplies, installs and services
+              them across India.
+            </p>
+            <Checks
+              items={[
+                "Six models, chilled and non-chilled",
+                "ADA, ANSI/NSF 61 and CE compliant, antimicrobial surfaces",
+                "Tech sheet and roughing-in drawing for every model",
+                "Add our Smart Water Monitoring display for live TDS and bottles saved",
+              ]}
+            />
+            <Ctas>
+              <Button href={OASIS_HREF} tone="leaf">
+                See the OASIS range
+              </Button>
+              <Button href="#quote" tone="line">
+                Ask about a site
+              </Button>
+            </Ctas>
+          </div>
+          <div className="grid gap-3.5 sm:grid-cols-2">
+            {OASIS_PRODUCTS.map((p, i) => (
+              <PelItem
+                key={p.slug}
+                href={oasisHref(p)}
+                image={p.image}
+                alt={p.imageAlt}
+                title={`OASIS ${oasisName(p)}`}
+              >
+                {OASIS_HOME_NOTES[i]}
+              </PelItem>
+            ))}
+          </div>
+        </Split>
+      </Section>
+
       {/* PEL */}
       <Section id="pel" alt>
         <Split>
           <div>
-            <Tag tone="leaf">✓ Authorised PEL partner in India</Tag>
+            <Tag tone="leaf">✓ Authorised PEL &amp; OASIS partner in India</Tag>
             <h2 className={cx(h2Class, "mt-3.5 mb-2.5")}>
               Waste reduction equipment from PEL
             </h2>
@@ -441,21 +501,38 @@ function ProductCard({
   );
 }
 
+// Short lines under each OASIS model on the home page, in OASIS_PRODUCTS order
+const OASIS_HOME_NOTES = [
+  "Split-level drinking fountain",
+  "Split-level fountain + bottle filler",
+  "Touch-free IR bottle filler",
+  "Split-level, no power needed",
+  "VersaFiller bi-level combo",
+  "VersaFiller, 413 mm wide",
+];
+
 function PelItem({
   image,
   alt,
   title,
+  href,
   children,
 }: {
   image: StaticImageData;
   alt: string;
   title: string;
+  href?: string;
   children: ReactNode;
 }) {
+  const Box = href ? Link : "div";
   return (
-    <div
+    <Box
+      href={href as string}
       data-reveal
-      className="group flex items-center gap-3.5 rounded-2xl border border-line bg-paper p-3.5"
+      className={cx(
+        "group flex items-center gap-3.5 rounded-2xl border border-line bg-paper p-3.5",
+        href && "transition-colors hover:border-brand",
+      )}
     >
       <div className="h-[92px] w-[72px] flex-none overflow-hidden rounded-[10px] bg-white">
         <Image
@@ -470,6 +547,6 @@ function PelItem({
         <b className="block font-display text-[15px] font-semibold">{title}</b>
         <span className="text-[13.5px] text-muted">{children}</span>
       </div>
-    </div>
+    </Box>
   );
 }

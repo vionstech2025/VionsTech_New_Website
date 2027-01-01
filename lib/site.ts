@@ -15,7 +15,8 @@ export type ProductKey =
   | "swms"
   | "contactless"
   | "facility"
-  | "pel";
+  | "pel"
+  | "oasis";
 
 export type Product = {
   slug: string;
@@ -28,7 +29,7 @@ export type Product = {
   navNote: string;
   /** One-liner on the "Other Vions products" cards */
   relatedNote: string;
-  group: "water" | "facility" | "pel";
+  group: "water" | "facility" | "pel" | "oasis";
 };
 
 export const PRODUCTS: Record<ProductKey, Product> = {
@@ -77,6 +78,15 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     relatedNote: "BriteBin smart bins, balers and crushers",
     group: "pel",
   },
+  oasis: {
+    slug: "oasis-drinking-water-solutions",
+    href: "/products/oasis-drinking-water-solutions",
+    name: "OASIS Drinking Fountains & Bottle Fillers",
+    short: "OASIS Drinking Fountains",
+    navNote: "Drinking fountains and bottle filler combos",
+    relatedNote: "Fountains and bottle filler combos from OASIS",
+    group: "oasis",
+  },
 };
 
 export const WATER_PRODUCTS: ProductKey[] = ["smartTouch", "swms", "contactless"];
@@ -84,6 +94,7 @@ export const ALL_PRODUCTS: ProductKey[] = [
   "smartTouch",
   "swms",
   "contactless",
+  "oasis",
   "facility",
   "pel",
 ];
@@ -95,6 +106,7 @@ export const ENQUIRY_OPTIONS = [
   "Contactless Water Dispensing System",
   "Smart Facility Monitoring System",
   "PEL waste reduction equipment",
+  "OASIS drinking fountains & bottle fillers",
   "Something else",
 ];
 

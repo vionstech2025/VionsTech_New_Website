@@ -25,7 +25,7 @@ export function SiteFooter() {
             </Link>
             <p className="mt-3 text-sm text-muted">
               Smart hardware for water and facilities, designed and manufactured in Bengaluru. Authorised in India for
-              PEL waste reduction equipment.
+              PEL waste reduction equipment and OASIS drinking water solutions.
             </p>
           </div>
           <Column title="Smart water">
@@ -34,6 +34,9 @@ export function SiteFooter() {
                 <Link href={PRODUCTS[k].href}>{PRODUCTS[k].short}</Link>
               </li>
             ))}
+            <li>
+              <Link href={PRODUCTS.oasis.href}>{PRODUCTS.oasis.short}</Link>
+            </li>
           </Column>
           <Column title="Facilities & waste">
             <li>
@@ -65,7 +68,7 @@ export function SiteFooter() {
         </div>
         <div className="mt-9 flex flex-wrap justify-between gap-3 border-t border-line pt-5 text-[13.5px] text-muted">
           <span>© 2026 {SITE.legalName}. Bengaluru, India.</span>
-          <span>PEL and BriteBin™ are trademarks of PEL Waste Reduction Equipment.</span>
+          <span>PEL and BriteBin™ are trademarks of PEL Waste Reduction Equipment. OASIS® is a registered trademark of LVD Acquisition, LLC dba OASIS International.</span>
         </div>
       </Container>
     </footer>

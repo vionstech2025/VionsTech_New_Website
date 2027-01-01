@@ -36,7 +36,7 @@ const product = PRODUCTS.pel;
 export const metadata = pageMetadata({
   title: "Smart Dustbin & Solar Compacting Bin in India | Vions Tech",
   description:
-    "Solar smart dustbins with fill-level sensors (PEL BriteBin 120-360 L), bin compactors, cardboard balers and glass bottle crushers. Authorised PEL partner in India.",
+    "Solar smart dustbins with fill-level sensors (PEL BriteBin 120-360 L), bin compactors, cardboard balers and glass bottle crushers. Authorised PEL & OASIS partner in India.",
   path: product.href,
   image: "/og/pel-waste-reduction-equipment.jpg",
 });
@@ -140,7 +140,7 @@ export default function PelPage() {
 
       <ProductHero
         crumb={product.name}
-        tag={<Tag tone="leaf">✓ Authorised PEL partner in India</Tag>}
+        tag={<Tag tone="leaf">✓ Authorised PEL &amp; OASIS partner in India</Tag>}
         title={
           <>
             Smart dustbins and waste compactors, <Em>from the kerbside to the loading bay.</Em>
