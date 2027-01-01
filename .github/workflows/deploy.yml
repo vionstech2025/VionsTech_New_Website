@@ -40,7 +40,30 @@ jobs:
             exit 1
           fi
 
-      # Step 6: Deploy to Hostinger
+      # Step 6: Find the folder that serves vionstech.com. Stops the deployment
+      # if it is missing, because the upload would otherwise create a new folder
+      # that no visitor sees and still report success.
+      - name: Find Website Folder
+        id: folder
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          # Given to curl on stdin, so the password is never on a command line or disk.
+          login=$(printf '%s:%s' "$FTP_USERNAME" "$FTP_PASSWORD" | sed 's/[\\"]/\\&/g')
+          for dir in domains/vionstech.com/public_html/ public_html/; do
+            if printf 'user = "%s"\n' "$login" | curl -sS -K - --retry 2 --max-time 60 \
+              -o /dev/null "ftp://$FTP_SERVER/${dir}index.html"; then
+              echo "Website folder: $dir"
+              echo "dir=./$dir" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "::error::No website folder with an index.html was found on the FTP server."
+          exit 1
+
+      # Step 7: Deploy to Hostinger
       - name: Deploy to Hostinger
         uses: SamKirkland/FTP-Deploy-Action@v4.3.6
         with:
@@ -50,5 +73,20 @@ jobs:
           protocol: ftp
           port: 21
           local-dir: ./out/
-          server-dir: ./
+          server-dir: ${{ steps.folder.outputs.dir }}
           dangerous-clean-slate: false
+
+      # Step 8: The build manifest has a new address in every build, so it only
+      # loads if this build is the one being served.
+      - name: Check Live Website
+        run: |
+          file=$(cd out && ls _next/static/*/_buildManifest.js | head -1)
+          for attempt in 1 2 3 4 5; do
+            if curl -sSf -o /dev/null --max-time 30 "https://vionstech.com/$file"; then
+              echo "vionstech.com is serving this build."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The upload finished, but vionstech.com is not serving this build."
+          exit 1
